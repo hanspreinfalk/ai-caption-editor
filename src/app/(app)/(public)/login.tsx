@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React from 'react';
 import {
     Text,
     View,
@@ -10,16 +10,18 @@ import {
     Linking,
     Alert,
 } from 'react-native';
-import { Link } from 'expo-router';
-import { Checkbox } from 'expo-checkbox';
-import { Feather, Ionicons } from '@expo/vector-icons';
-import { useSetAtom } from "jotai";
-import { emailAtom } from "@/store/login";
+import { Ionicons } from '@expo/vector-icons';
+import { useState } from 'react';
 import { useSignUp, useSSO, useSignIn, isClerkAPIResponseError } from '@clerk/clerk-expo';
-import { useRouter } from 'expo-router';
+import Checkbox from 'expo-checkbox';
+import { Link, useRouter } from 'expo-router';
+import Feather from '@expo/vector-icons/Feather';
+import { useSetAtom } from 'jotai';
+import { emailAtom } from '@/store/login';
 import { twFullConfig } from '@/utils/twconfig';
+// import * as Sentry from '@sentry/react-native';
 
-export default function Page() {
+export default function LoginScreen() {
     const [loading, setLoading] = useState<'google' | 'apple' | 'email' | false>(false);
     const [isTermsChecked, setTermsChecked] = useState(false);
     const [email, setEmail] = useState('hans@nerdapp.ai');
@@ -120,11 +122,15 @@ export default function Page() {
         }
     };
 
+    // const testSentry = () => {
+    //     Sentry.captureException(new Error('Test Sentry Error'));
+    // };
+
     return (
         <View className="flex-1 bg-black pt-safe">
             <View className="flex-1 p-6">
                 <View className="flex-row justify-end">
-                    <Link href="./faq" asChild>
+                    <Link href="/faq" asChild>
                         <TouchableOpacity className="bg-gray-700 rounded-xl p-2">
                             <Feather name="help-circle" size={30} color="white" />
                         </TouchableOpacity>
