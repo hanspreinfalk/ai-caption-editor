@@ -76,7 +76,7 @@ const Verify = () => {
             });
             console.log('result', JSON.stringify(result, null, 2));
             await setActive!({ session: result.createdSessionId });
-            // router.replace('/(app)/(authenticated)/(tabs)/projects');
+            router.replace('/(app)/(authenticated)/(tabs)/projects');
         } catch (err) {
             console.log('error', JSON.stringify(err, null, 2));
             if (isClerkAPIResponseError(err)) {
@@ -94,7 +94,7 @@ const Verify = () => {
             });
             console.log('result', JSON.stringify(result, null, 2));
             await setActive!({ session: result.createdSessionId });
-            // router.replace('/(app)/(authenticated)/(tabs)/projects');
+            router.replace('/(app)/(authenticated)/(tabs)/projects');
         } catch (err) {
             console.log('error', JSON.stringify(err, null, 2));
             if (isClerkAPIResponseError(err)) {
@@ -143,7 +143,7 @@ const Verify = () => {
                     {[0, 1, 2, 3, 4, 5].map((index) => (
                         <TextInput
                             key={index}
-                            // ref={(ref) => (inputRefs.current[index] = ref)}
+                            ref={(ref) => { inputRefs.current[index] = ref; }}
                             className={`w-[52px] h-[52px] bg-gray-800 rounded-lg text-white text-center text-xl
                 ${!code[index] && index === code.findIndex((c) => !c) ? 'border-2 border-primary' : ''}`}
                             maxLength={1}
